@@ -1,2 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_autoescuela_autoescuela,autoescuela.autoescuela,model_autoescuela_autoescuela,base.group_user,1,1,1,1
+access_autoescuela_profesor,autoescuela.profesor,model_autoescuela_profesor,base.group_user,1,1,1,1
+access_autoescuela_alumno,autoescuela.alumno,model_autoescuela_alumno,base.group_user,1,1,1,1
+access_autoescuela_examen,autoescuela.examen,model_autoescuela_examen,base.group_user,1,1,1,1
