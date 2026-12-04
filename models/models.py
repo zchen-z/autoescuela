@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from datetime import date
 from dateutil.relativedelta import relativedelta
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 
 
 class Autoescuela(models.Model):
@@ -58,7 +58,8 @@ class Examen(models.Model):
     _name = 'autoescuela.examen'
     _description = 'Permite definir las características de un examen de conducir realizado o pendiente de realizar'
 
-    name = fields.Char(string='Código del Examen', readonly=True, default='Autogenerado')
+    name = fields.Char("Código del Examen", default=lambda self: _('Autogenerado'),
+                       copy=False, readonly=True)
     fecha = fields.Date(string='Fecha del examen')
     autoescuela_ids = fields.Many2many('autoescuela.autoescuela', 'autoescuela_examen_rel',
                                        'examen_id', 'autoescuela_id', string='Autoescuelas')
@@ -73,3 +74,17 @@ class Examen(models.Model):
                               "A = Motocicletas y triciclos de motor, "
                               "B = Automóviles (MMA hasta 3.500 kg)")
     aprobado = fields.Boolean(string='Aprobado')
+    
+    # se incluye la funcionalidad para generar la secuencia para el código de examen
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', _('Autogenerado')) == _('Autogenerado'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('autoescuela.examen')
+        return super().create(vals_list)
+
+    # texto que se muestra en el título del formulario y en el calendario
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        for examen in self:
+            examen.display_name = f"Código Examen: {examen.name} - Carnet: {examen.carnet}"
