@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="autoescuela_alumno_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.form</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <form string="Alumno">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name" string="Nombre del alumno"/>
+                            <field name="dni" string="DNI del alumno"/>
+                            <field name="domicilio" string="Contacto"/>
+                            <field name="matricula"/>
+                            <field name="autoescuela_id"/>
+                            <field name="profesor_id" string="Profesor habitual"/>
+                        </group>
+                        <group>
+                            <field name="examen_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="autoescuela_alumno_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.tree</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <tree string="Alumnos">
+                <field name="name" string="Nombre del alumno"/>
+                <field name="dni" string="DNI del alumno"/>
+                <field name="domicilio" string="Contacto"/>
+                <field name="matricula"/>
+                <field name="autoescuela_id"/>
+                <field name="profesor_id" string="Profesor habitual"/>
+                <field name="examen_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="autoescuela_alumno_action" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">autoescuela.alumno</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="autoescuela_autoescuela_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.autoescuela.form</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="arch" type="xml">
+            <form string="Autoescuela">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name" string="Nombre de la autoescuela"/>
+                            <field name="domicilio"/>
+                            <field name="localidad"/>
+                            <field name="provincia"/>
+                            <field name="contacto" string="Contacto"/>
+                            <field name="alumno_ids" string="Alumnos matriculados"/>
+                        </group>
+                        <group>
+                            <field name="examen_ids"/>
+                            <field name="profesor_ids" string="Profesores asignados"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="autoescuela_autoescuela_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.autoescuela.tree</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="arch" type="xml">
+            <tree string="Autoescuelas">
+                <field name="name" string="Nombre de la autoescuela"/>
+                <field name="domicilio"/>
+                <field name="localidad"/>
+                <field name="provincia"/>
+                <field name="contacto" string="Contacto"/>
+                <field name="examen_ids"/>
+                <field name="alumno_ids" string="Alumnos matriculados"/>
+                <field name="profesor_ids" string="Profesores asignados"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="autoescuela_autoescuela_action" model="ir.actions.act_window">
+        <field name="name">Autoescuelas</field>
+        <field name="res_model">autoescuela.autoescuela</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
