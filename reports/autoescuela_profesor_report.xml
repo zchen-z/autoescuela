@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del informe en PDF: opción "Informe de profesor" en el menú ⚙ del formulario de Profesor -->
+    <record id="autoescuela_profesor_report_pdf" model="ir.actions.report">
+        <field name="name">Informe de profesor</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.autoescuela_profesor_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_profesor_report_template</field>
+        <field name="print_report_name">'Informe de profesor - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_autoescuela_profesor"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Misma plantilla en HTML -->
+    <record id="autoescuela_profesor_report_html" model="ir.actions.report">
+        <field name="name">Informe de profesor (HTML)</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.autoescuela_profesor_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_profesor_report_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_profesor"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb: datos del profesor y tabla con sus alumnos -->
+    <template id="autoescuela_profesor_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="o.name"/>
+                        <p>DNI: <span t-field="o.dni"/></p>
+                        <p>Coche: <span t-field="o.coche"/></p>
+                        <p>Matrícula: <span t-field="o.matricula"/></p>
+                        <p>Autoescuela: <span t-field="o.autoescuela_id"/></p>
+                        <p>Incorporación: <span t-field="o.incorporacion"/></p>
+                        <!-- Campo computado: años calculados en _compute_antiguedad -->
+                        <p>Antigüedad: <span t-field="o.antiguedad"/></p>
+
+                        <h5 class="mt-4">Alumnos matriculados</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Autoescuela</th>
+                                    <th>Profesor</th>
+                                    <th>Domicilio</th>
+                                    <th>Matrícula</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Una fila por cada alumno del profesor -->
+                                <tr t-foreach="o.alumno_ids" t-as="a">
+                                    <td><span t-field="a.name"/></td>
+                                    <td><span t-field="a.dni"/></td>
+                                    <td><span t-field="a.autoescuela_id"/></td>
+                                    <td><span t-field="a.profesor_id"/></td>
+                                    <td><span t-field="a.domicilio"/></td>
+                                    <td><span t-field="a.matricula"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

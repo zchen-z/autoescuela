@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del informe en PDF: crea la opción "Informe de alumno" en el menú ⚙ del formulario de Alumno.
+         binding_model_id indica en qué modelo aparece y binding_type="report" la pone en Imprimir. -->
+    <record id="autoescuela_alumno_report_pdf" model="ir.actions.report">
+        <field name="name">Informe de alumno</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.autoescuela_alumno_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_alumno_report_template</field>
+        <field name="print_report_name">'Informe de alumno - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Misma plantilla, mostrada en HTML dentro del navegador -->
+    <record id="autoescuela_alumno_report_html" model="ir.actions.report">
+        <field name="name">Informe de alumno (HTML)</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.autoescuela_alumno_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_alumno_report_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb. docs = alumnos seleccionados; cada uno se recorre como "o".
+         web.external_layout añade la cabecera con el logo y los datos de la empresa.
+         t-field muestra el valor con formato (fechas, importes con €, nombre de los Many2one). -->
+    <template id="autoescuela_alumno_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="o.name"/>
+                        <p>DNI: <span t-field="o.dni"/></p>
+                        <p>Domicilio: <span t-field="o.domicilio"/></p>
+                        <p>Matrícula: <span t-field="o.matricula"/></p>
+                        <p>Autoescuela: <span t-field="o.autoescuela_id"/></p>
+                        <p>Profesor: <span t-field="o.profesor_id"/></p>
+
+                        <h5 class="mt-4">Exámenes</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Fecha</th>
+                                    <th>Precio</th>
+                                    <th>Moneda</th>
+                                    <th>Clases</th>
+                                    <th>Carnet</th>
+                                    <th>Aprobado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Una fila por cada examen del alumno -->
+                                <tr t-foreach="o.examen_ids" t-as="e">
+                                    <td><span t-field="e.name"/></td>
+                                    <td><span t-field="e.fecha"/></td>
+                                    <td><span t-field="e.precio"/></td>
+                                    <td><span t-field="e.moneda_id"/></td>
+                                    <td><span t-field="e.clases"/></td>
+                                    <td><span t-field="e.carnet"/></td>
+                                    <!-- Boolean: se muestra Sí / No en vez de True / False -->
+                                    <td><t t-if="e.aprobado">Sí</t><t t-else="">No</t></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

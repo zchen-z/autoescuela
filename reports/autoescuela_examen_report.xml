@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del informe en PDF: opción "Informe de los exámenes por alumno" en el menú ⚙ del formulario de Examen -->
+    <record id="autoescuela_examen_report_pdf" model="ir.actions.report">
+        <field name="name">Informe de los exámenes por alumno</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.autoescuela_examen_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_examen_report_template</field>
+        <field name="print_report_name">'Informe de examen - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Misma plantilla en HTML -->
+    <record id="autoescuela_examen_report_html" model="ir.actions.report">
+        <field name="name">Informe de los exámenes por alumno (HTML)</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.autoescuela_examen_report_template</field>
+        <field name="report_file">autoescuela.autoescuela_examen_report_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb: datos del examen y tabla con las autoescuelas asociadas -->
+    <template id="autoescuela_examen_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- o.name es el código SGE generado por la secuencia -->
+                        <h2 t-field="o.name"/>
+                        <p>Fecha: <span t-field="o.fecha"/></p>
+                        <p>Precio: <span t-field="o.precio"/></p>
+                        <p>Moneda: <span t-field="o.moneda_id"/></p>
+                        <p>Clases: <span t-field="o.clases"/></p>
+                        <p>Carnet: <span t-field="o.carnet"/></p>
+                        <p>Aprobado: <t t-if="o.aprobado">Sí</t><t t-else="">No</t></p>
+                        <p>Alumno: <span t-field="o.alumno_id"/></p>
+
+                        <h5 class="mt-4">Autoescuelas</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Domicilio</th>
+                                    <th>Localidad</th>
+                                    <th>Provincia</th>
+                                    <th>Contacto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Una fila por cada autoescuela del Many2many -->
+                                <tr t-foreach="o.autoescuela_ids" t-as="a">
+                                    <td><span t-field="a.name"/></td>
+                                    <td><span t-field="a.domicilio"/></td>
+                                    <td><span t-field="a.localidad"/></td>
+                                    <td><span t-field="a.provincia"/></td>
+                                    <td><span t-field="a.contacto"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
